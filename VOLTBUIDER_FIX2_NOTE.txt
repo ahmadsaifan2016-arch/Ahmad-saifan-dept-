@@ -1,0 +1,9 @@
+سبب الخطأ:
+VoltBuilder حاول تركيب @capacitor/ios بإصدار جديد 8.4.1 لأنه لم يكن موجوداً في package.json.
+هذا تعارض مع @capacitor/core 6.1.2.
+
+الإصلاح:
+أضفنا @capacitor/ios بنفس إصدار Capacitor:
+@capacitor/ios = 6.1.2
+
+ارفع هذا الملف الجديد إلى VoltBuilder.

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دفتر الديون</title>
+</head>
+<body>
+  <header>دفتر ديون العملاء</header>
+
+  <main class="wrap">
+    <nav class="tabs">
+      <button data-tab="customers">العملاء</button>
+      <button data-tab="debt">إضافة دين</button>
+      <button data-tab="pay">سداد</button>
+      <button data-tab="statement">كشف</button>
+      <button data-tab="backup">نسخ</button>
+    </nav>
+
+    <section id="customers" class="card">
+      <h3>إضافة / تعديل عميل</h3>
+      <input type="hidden" id="customer_id">
+
+      <div class="grid">
+        <div>
+          <label>اسم العميل</label>
+          <input id="customer_name" placeholder="مثال: أحمد محمد">
+        </div>
+        <div>
+          <label>الهاتف</label>
+          <input id="customer_phone" inputmode="tel">
+        </div>
+      </div>
+
+      <label>ملاحظات</label>
+      <textarea id="customer_notes"></textarea>
+
+      <button class="ok" id="btn_save_customer">حفظ العميل</button>
+      <button class="secondary" id="btn_clear_customer">جديد</button>
+
+      <h3>قائمة العملاء</h3>
+      <input class="search" id="customer_search" placeholder="بحث عن عميل...">
+      <div id="customers_list"></div>
+    </section>
+
+    <section id="debt" class="card hidden">
+      <h3>إضافة دين</h3>
+      <div class="grid">
+        <div><label>العميل</label><select id="debt_customer"></select></div>
+        <div><label>التاريخ</label><input type="date" id="debt_date"></div>
+        <div><label>المبلغ</label><input id="debt_amount" inputmode="decimal" placeholder="0.000"></div>
+        <div><label>البيان</label><input id="debt_desc" placeholder="تفصيل الدين"></div>
+      </div>
+      <button class="ok" id="btn_add_debt">حفظ الدين</button>
+    </section>
+
+    <section id="pay" class="card hidden">
+      <h3>إضافة سداد</h3>
+      <div class="grid">
+        <div><label>العميل</label><select id="pay_customer"></select></div>
+        <div><label>التاريخ</label><input type="date" id="pay_date"></div>
+        <div><label>المبلغ</label><input id="pay_amount" inputmode="decimal" placeholder="0.000"></div>
+        <div><label>طريقة/بيان السداد</label><input id="pay_desc" placeholder="نقد / شيك / فيزا"></div>
+      </div>
+      <button class="ok" id="btn_add_pay">حفظ السداد</button>
+    </section>
+
+    <section id="statement" class="card hidden">
+      <h3>كشف حساب</h3>
+      <div class="grid">
+        <div><label>العميل</label><select id="statement_customer"></select></div>
+        <div><label>بحث بالبيان</label><input id="statement_search" placeholder="بحث..."></div>
+      </div>
+
+      <div class="summary">
+        <div class="box">إجمالي الدين<b id="sum_debt">0.000</b></div>
+        <div class="box">إجمالي السداد<b id="sum_pay">0.000</b></div>
+        <div class="box">الرصيد<b id="sum_balance">0.000</b></div>
+      </div>
+
+      <div id="statement_table"></div>
+    </section>
+
+    <section id="backup" class="card hidden">
+      <h3>النسخ الاحتياطي</h3>
+      <button id="btn_export_json">تصدير JSON</button>
+      <label class="file-label">استيراد JSON</label>
+      <input type="file" id="import_file" accept=".json,application/json">
+      <hr>
+      <button class="danger" id="btn_wipe_all">حذف كل البيانات</button>
+      <p class="small">هذه النسخة مصممة لـ Capacitor + SQLite، وليست LocalStorage.</p>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
